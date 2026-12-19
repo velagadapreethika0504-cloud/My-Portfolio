@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Groceries</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- WELCOME PAGE -->
+<section id="welcomePage" class="page welcome-page">
+    <div class="login-box">
+        <h1>Online Groceries</h1>
+        <p>Fresh groceries delivered to your doorstep</p>
+        <button onclick="showLogin('user')">User Login</button>
+        <button onclick="showLogin('admin')">Admin Login</button>
+    </div>
+</section>
+
+<!-- USER LOGIN -->
+<section id="userLoginPage" class="page hidden">
+    <div class="login-box">
+        <h2>User Login</h2>
+        <form id="userLoginForm">
+            <input id="userName" type="text" placeholder="Enter your name" required>
+            <input id="userEmail" type="email" placeholder="Enter email" required>
+            <input id="userPassword" type="password" placeholder="Enter password" required>
+            <button type="submit">Login</button>
+        </form>
+        <button onclick="goBack()">Back</button>
+    </div>
+</section>
+
+<!-- ADMIN LOGIN -->
+<section id="adminLoginPage" class="page hidden">
+    <div class="login-box">
+        <h2>Admin Login</h2>
+        <form id="adminLoginForm">
+            <input id="adminUsername" type="text" placeholder="Admin username" required>
+            <input id="adminPassword" type="password" placeholder="Admin password" required>
+            <button type="submit">Login</button>
+        </form>
+        <button onclick="goBack()">Back</button>
+    </div>
+</section>
+
+<!-- USER SHOPPING PAGE -->
+<section id="userHomePage" class="page hidden">
+
+    <header class="main-header">
+        <h1>Online Groceries</h1>
+        <nav>
+            <a href="#" onclick="goToShopping(); return false;">Home</a>
+            <a href="#productContainer" onclick="goToShopping(); return false;">Products</a>
+            <a href="#" onclick="showCart(); return false;">
+                Cart (<span id="cartCount">0</span>)
+            </a>
+            <a href="#" onclick="logout(); return false;">Logout</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Fresh Groceries at Your Doorstep</h1>
+        <p>Shop fresh fruits, vegetables and daily essentials.</p>
+    </section>
+
+    <div class="welcome-user">
+        Welcome, <span id="displayUserName">User</span>!
+    </div>
+
+    <div class="search-area">
+        <input id="searchInput" type="text"
+               placeholder="Search groceries..."
+               oninput="displayProducts()">
+    </div>
+
+    <h2 class="section-heading">Our Products</h2>
+
+    <div id="productContainer" class="product-container"></div>
+
+    <footer>
+        Online Groceries | DevOps Project
+    </footer>
+</section>
+
+<!-- CART PAGE -->
+<section id="cartSection" class="page hidden">
+    <header class="main-header">
+        <h1>Shopping Cart</h1>
+        <button onclick="logout()">Logout</button>
+    </header>
+
+    <div class="cart-section">
+        <h2>Your Shopping Cart 🛒</h2>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-summary">
+            <p>Total Items: <span id="totalItems">0</span></p>
+
+            <h3>Total Amount: ₹<span id="cartTotal">0.00</span></h3>
+
+            <div class="cart-buttons">
+                <button onclick="continueShopping()">
+                    Continue Shopping
+                </button>
+
+                <button onclick="showOrderConfirmation()">
+                    Confirm Order
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ORDER CONFIRMATION PAGE -->
+<section id="orderConfirmationPage" class="page hidden">
+
+    <header class="main-header">
+        <h1>Confirm Your Order</h1>
+    </header>
+
+    <div class="confirmation-container">
+
+        <h2>Order Summary</h2>
+
+        <p class="confirmation-subtitle">
+            Please check your grocery details before placing your order.
+        </p>
+
+        <div id="orderSummary"></div>
+
+        <div class="confirmation-total">
+            <h3>
+                Total Amount: ₹<span id="orderTotal">0.00</span>
+            </h3>
+        </div>
+
+        <div class="confirmation-buttons">
+            <button onclick="backToCart()">Back to Cart</button>
+
+            <button onclick="placeOrder()">
+                Place Order
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<section id="adminDashboard" class="page hidden">
+
+    <header class="main-header">
+        <h1>Admin Dashboard</h1>
+        <button onclick="logout()">Logout</button>
+    </header>
+
+    <div class="admin-container">
+
+        <h2>Manage Grocery Products</h2>
+
+        <p>Total Products: <span id="totalProducts">0</span></p>
+
+        <div class="admin-form">
+
+            <h3 id="formHeading">Add New Product</h3>
+
+            <form id="productForm">
+
+                <input type="hidden" id="editProductId">
+
+                <input id="productName" type="text"
+                       placeholder="Product Name" required>
+
+                <input id="productPrice" type="number"
+                       placeholder="Price" min="0.01" step="0.01" required>
+
+                <select id="productCategory" required>
+                    <option value="">Select Category</option>
+                    <option value="Fruits">Fruits</option>
+                    <option value="Vegetables">Vegetables</option>
+                    <option value="Dairy">Dairy</option>
+                    <option value="Bakery">Bakery</option>
+                    <option value="Groceries">Groceries</option>
+                </select>
+
+                <input id="productImage" type="url"
+                       placeholder="Product Image URL" required>
+
+                <button type="submit" id="saveProductBtn">
+                    Add Product
+                </button>
+
+                <button type="button" id="cancelEditBtn"
+                        class="hidden" onclick="cancelEdit()">
+                    Cancel
+                </button>
+
+            </form>
+        </div>
+
+        <h2>Product List</h2>
+
+        <div id="adminProductList"></div>
+
+    </div>
+</section>
+
+<!-- POPUP MESSAGES -->
+<div id="toastContainer" class="toast-container"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

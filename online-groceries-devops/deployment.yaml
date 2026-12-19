@@ -1,0 +1,20 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: online-groceries
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: online-groceries
+  template:
+    metadata:
+      labels:
+        app: online-groceries
+    spec:
+      containers:
+        - name: online-groceries
+          image: ruksar786dev/online-groceries:latest
+          ports:
+            - containerPort: 80
